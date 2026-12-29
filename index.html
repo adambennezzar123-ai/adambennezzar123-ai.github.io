@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icone-180.png"><meta name="description" content="Heures de prière, Coran, qibla, douas et histoires des prophètes. Gratuit, sans compte et sans publicité.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=El+Messiri:wght@600;700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=El+Messiri:wght@600;700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--fond:#f4f8ff;--carte:#fff;--encre:#0d1f4f;--doux:#50608f;--vert:#1a4fc0;--lien:#0a7780;--trait:#dbe5f8;--teinte:#dcf3f4;--or:#f6b93b;--corail:#d63c28;--ombre:0 6px 24px #1a3f8f1c}
 :root[data-t=dark]{color-scheme:dark;--fond:#0a1436;--carte:#142253;--encre:#f0f4ff;--doux:#afbdea;--vert:#2f63dd;--lien:#66dcdf;--trait:#273a80;--teinte:#1b3a73;--ombre:none}
@@ -137,7 +137,7 @@ input[type=email],input[type=password]{width:100%;min-height:48px;padding:.5rem 
 .erreur{color:#c02a17;min-height:1.4em;margin:.2rem 0}[data-t=dark] .erreur{color:#ff9d8d}.danger{background:#b32b1a}:disabled{opacity:.45;cursor:default}
 #ajoutForm{display:grid;gap:.6rem}#ajout{margin:1rem 0}
 #listeAlertes .reg{width:100%;text-align:start}.reg .ic svg{width:100%;height:100%;display:block}i.ic{display:block}
-.pr{grid-template-columns:auto 1fr auto auto auto}.cloche{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--lien)}.pr .cloche svg{width:22px;height:22px;padding:0;background:none;box-shadow:none;border-radius:0;margin:0;transform:none}.cloche.muet{color:var(--doux)}.pr.suiv .cloche{color:#fff}
+.pr{grid-template-columns:auto 1fr auto auto auto}.cloche{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--lien)}.pr .cloche svg{width:22px;height:22px;padding:0;background:none;color:inherit;box-shadow:none;border-radius:0;margin:0;transform:none}.cloche.muet{color:var(--doux)}.pr.suiv .cloche{color:#fff}
 #alerte{height:fit-content;max-height:86dvh}#alFermer{width:44px;height:44px;font-size:1.6rem;line-height:1}#alCorps .puces{margin-bottom:.4rem}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.8rem}.modes button{display:grid;justify-items:center;gap:.35rem;padding:1rem .3rem;border-radius:18px;background:var(--carte);border:2px solid var(--trait);font-weight:500;font-size:.95rem}.modes svg{width:32px;height:32px}
 .puces{display:flex;flex-wrap:wrap;gap:.5rem}.puces button{padding:.3rem .9rem;border-radius:12px;background:var(--carte);border:2px solid var(--trait)}.modes [aria-pressed=true],.puces [aria-pressed=true]{background:var(--vert);border-color:var(--or);color:#fff}
 #alerte .ligne{display:flex;justify-content:space-between;align-items:center}
@@ -207,6 +207,10 @@ main>section{animation:apparait .45s ease-out}@keyframes apparait{from{opacity:0
 @media(max-width:799px){nav{grid-template-columns:repeat(7,auto);justify-content:space-evenly}#micro{margin-inline:0}}
 #genres{margin-top:.8rem}
 .natif #telBloc{display:none}#natifBloc{margin:0 0 1rem}
+.cloche svg{width:22px;height:22px}
+@supports(-webkit-touch-callout:none){body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:#0a1540;z-index:1;pointer-events:none}#ciel{z-index:2}}   /* iPhone : l'heure et la batterie restent lisibles */
+@media(max-width:799px){main>.corps{padding-top:calc(1.25rem + env(safe-area-inset-top))}}   /* le bouton retour ne passe plus sous l'heure du téléphone */
+.tete button{position:relative;z-index:1}
 
 </style></head><body>
 <div id="porte" hidden><svg id="porteArt" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
@@ -251,7 +255,7 @@ main>section{animation:apparait .45s ease-out}@keyframes apparait{from{opacity:0
  <details class="bloc" id="telBloc"><summary data-i="telTitre"></summary><p data-i="telTxt"></p><ol><li data-i="tel1"></li><li><span data-i="tel2"></span><br><code id="adresse" dir="ltr"></code></li><li data-i="tel3"></li></ol><p id="telLocal" data-i="telLocal"></p></details>
 <h2 class="titreG" id="titreCompte" data-i="gCompte" hidden></h2><div class="bloc" id="blocCompte" hidden><div class="reg"><span><span data-i="connecte"></span><small id="monEmail" dir="ltr"></small></span><button class="lien" id="deconnecter" data-i="deconnecter"></button></div>
  <details><summary data-i="supprimer"></summary><p data-i="supprimerTxt"></p><form id="supprimerForm"><input type="password" id="sMdp" data-ip="mdp" autocomplete="current-password" required><button class="plein danger" data-i="supprimerOk"></button></form><p id="sErreur" class="erreur" role="alert"></p></details></div>
-<p style="text-align:center;margin:2rem 0"><a href="telecharger.html" style="color:inherit">Application Android</a> · <a href="confidentialite.html" style="color:inherit">Confidentialité · Privacy</a></p>
+<p style="text-align:center;margin:2rem 0"><a href="telecharger.html" style="color:inherit">Installer · Install</a> · <a href="confidentialite.html" style="color:inherit">Confidentialité · Privacy</a></p>
 </section>
 </main>
 <div id="lecteur" hidden><span id="titreLecteur"></span><button id="pause"></button><button id="arret" data-i="arreter"></button></div>
@@ -2762,11 +2766,12 @@ function afficherLieu() {
 }
 const ouvrirChoix = () => { etape(false); $('choix').showModal(); };
 ['btnLieu', 'ouvreLieu', 'qLieu', 'rLieu'].forEach(i => $(i).onclick = ouvrirChoix);
-$('fermeChoix').onclick = () => $('choix').close();
+const rangerClavier = () => document.activeElement?.blur?.();   // sinon le clavier de l'iPhone reste ouvert sur une case cachée
+$('fermeChoix').onclick = () => { rangerClavier(); $('choix').close(); };
 $('retourVilles').onclick = () => etape(false);
-function etape(m) { $('etapeVille').hidden = m; $('etapeMosquee').hidden = !m; if (!m) rechMosq++; }
+function etape(m) { rangerClavier(); $('etapeVille').hidden = m; $('etapeMosquee').hidden = !m; if (!m) rechMosq++; }
 function prendre(lieu) {
-  S.lieu = lieu; decalage = 0; suivante = 0; garder(); $('choix').close();
+  S.lieu = lieu; decalage = 0; suivante = 0; garder(); rangerClavier(); $('choix').close();
   afficherLieu(); remplirCorrections(); majQibla(); charger();
 }
 const DANS_CLAUDE = /\bClaude\//.test(navigator.userAgent);   // cette fenêtre refuse toujours micro, position et notifications

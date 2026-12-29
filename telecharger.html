@@ -1,15 +1,28 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gardech : application Android</title><meta name="theme-color" content="#0b1640"><link rel="icon" href="icon.svg">
+<title>Installer Gardech</title><meta name="theme-color" content="#0b1640"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gardech"><meta name="description" content="Installer Gardech sur Android ou iPhone. Gratuit, sans pub et sans compte.">
+<script>if(navigator.standalone)location.replace("./");
+/* iPhone : l'icône ajoutée d'ici ouvre Gardech en plein écran. Pas sur Android, où Chrome proposerait le site au lieu de l'app. */
+else if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l)}</script>
 <style>
 body{margin:0;background:#0b1640;color:#fff;font:17px/1.55 system-ui,sans-serif}main{max-width:34rem;margin:auto;padding:2rem 1.2rem 3rem}
-img{width:88px;height:88px;border-radius:22px;display:block}h1{font-size:1.7rem;line-height:1.2;margin:1rem 0 .5rem}h2{font-size:1.15rem;margin:2rem 0 .4rem}
+img{width:88px;height:88px;border-radius:22px;display:block}h1{font-size:1.7rem;line-height:1.2;margin:1rem 0 .5rem}h2{font-size:1.15rem;margin:2rem 0 .4rem}.t{font-size:1.35rem}section+section{margin-top:3rem}
 a{color:#7fdfe6}button,.b{display:block;box-sizing:border-box;width:100%;min-height:56px;border:0;border-radius:14px;background:#2b63e0;color:#fff;font:600 1.05rem system-ui,sans-serif;padding:.9rem 1rem;text-align:center;text-decoration:none;cursor:pointer}
 button:disabled{opacity:.6}progress{width:100%;height:10px;margin-top:1rem}.note{background:#16245c;border-radius:14px;padding:.9rem 1rem}li{margin:.35rem 0}small{color:#b9c6ee}[hidden]{display:none!important}
 </style></head><body><main>
-<img src="icone-192.png" alt=""><h1>Gardech pour Android</h1>
-<p>Gratuit, sans pub et sans compte. L'adhan sonne même quand l'application est fermée.</p>
+<img src="icone-192.png" alt=""><h1>Installer Gardech</h1>
 <p class="note" id="autre" hidden></p>
+<section id="iphone">
+<h2 class="t">Gardech pour iPhone</h2>
+<p>Gratuit, sans pub et sans compte. Rien à télécharger : tu ajoutes Gardech à ton écran d'accueil.</p>
+<ol><li>Ouvre cette page dans <strong>Safari</strong>.</li><li>Touche <strong>Partager</strong> (le carré avec une flèche vers le haut). S'il n'est pas visible, touche d'abord le petit menu ≡ ou ••• en bas de l'écran.</li><li>Touche <strong>« Sur l'écran d'accueil »</strong>, puis « Ajouter ». Si tu ne le vois pas, touche « En voir plus » ou descends dans la liste.</li><li>Ouvre Gardech avec sa nouvelle icône.</li></ol>
+<p>Sur iPhone, l'adhan sonne seulement quand Gardech est ouvert.</p>
+<a class="b" href="./">Essayer Gardech tout de suite<br><small style="color:#dfe8ff">Try it now</small></a>
+<p><small>English: open this page in Safari, tap Share (it may be inside the ≡ or ••• menu), then “Add to Home Screen”. On iPhone the adhan only sounds while Gardech is open.</small></p>
+</section>
+<section id="android">
+<h2 class="t">Gardech pour Android</h2>
+<p>Gratuit, sans pub et sans compte. L'adhan sonne même quand l'application est fermée.</p>
 <button id="go">Télécharger l'application (23 Mo)<br><small style="color:#dfe8ff">Download the app</small></button>
 <progress id="barre" max="1" value="0" hidden></progress><p id="etat" role="status"></p><a class="b" id="garder" hidden>Enregistrer le fichier · Save the file</a>
 <h2>Comment l'installer</h2>
@@ -18,12 +31,14 @@ button:disabled{opacity:.6}progress{width:100%;height:10px;margin-top:1rem}.note
 <p>Les mises à jour ne sont pas automatiques : reviens ici pour prendre la nouvelle version.</p>
 <h2>How to install</h2>
 <p>Download the file, open <strong>Gardech.apk</strong>, allow your browser to install apps if asked, then tap Install. Android shows a warning because the app does not come from the Play Store. Free, no ads, Android 8 or later. Updates are not automatic.</p>
+</section>
 <p><a href="./">Ouvrir le site Gardech</a> · <a href="confidentialite.html">Confidentialité · Privacy</a></p>
 </main><script>
-const APP={"n": 3, "taille": 23463921, "sha": "573b4acfc4bd3210b41650d7166f633c850f1692fa408cbde998ea143deab4b7"}, $=i=>document.getElementById(i), ua=navigator.userAgent;
+const APP={"n": 3, "taille": 23468017, "sha": "dd05dc85400e396c2f4293470ad2e45355239c4d917e0a7235141d7a92ba0eb9"}, $=i=>document.getElementById(i), ua=navigator.userAgent;
 const dire=t=>$('etat').textContent=t;
-if(/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){$('autre').hidden=false;$('autre').textContent="Cette application marche seulement sur Android. Sur iPhone, ouvre le site dans Safari, touche Partager, puis « Sur l'écran d'accueil ». · Android only. On iPhone, open the site in Safari, tap Share, then Add to Home Screen.";$('go').hidden=true}
-else if(/; wv\)|FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly/.test(ua)){$('autre').hidden=false;$('autre').textContent="Si le téléchargement ne démarre pas, ouvre cette page dans Chrome (menu ⋮). · If the download does not start, open this page in Chrome."}
+const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), android=/Android/.test(ua);
+if(ios)$('android').hidden=true; else if(android)$('iphone').hidden=true;   // ordinateur : on montre les deux
+if(/; wv\)|FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly/.test(ua)){$('autre').hidden=false;$('autre').textContent=ios?"Ouvre d'abord cette page dans Safari (menu •••, puis « Ouvrir dans le navigateur »). · Open this page in Safari first.":"Si le téléchargement ne démarre pas, ouvre cette page dans Chrome (menu ⋮). · If the download does not start, open this page in Chrome."}
 $('go').onclick=async()=>{
   $('go').disabled=true;$('barre').hidden=false;$('garder').hidden=true;dire('Téléchargement en cours…');
   try{
