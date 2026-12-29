@@ -227,6 +227,7 @@ main>section{animation:apparait .45s ease-out}@keyframes apparait{from{opacity:0
   <div id="horaires" hidden><div class="jour"><button id="jAvant" data-ia="avant">‹</button><button id="jour"></button><button id="jApres" data-ia="apres">›</button></div><div id="liste"></div><p class="note" id="noteCalcul"></p><h2 class="titreG" data-i="sTitre"></h2><div class="bloc sunnas"></div></div>
   <p id="indice" hidden><i></i><span data-i="ecouteOk"></span></p>
   <div id="banniere" class="bloc" hidden><h2 data-i="bTitre"></h2><p id="texteMicro"></p><button class="plein" id="activer" data-i="bBtn"></button><span id="copieMicro"></span></div>
+  <div class="bloc" id="appAndroid" hidden style="margin-top:1rem"><h2>Application Android</h2><p>L'adhan sonne même quand elle est fermée. Gratuite et sans pub.</p><a class="plein" href="telecharger.html" style="display:inline-flex;align-items:center;text-decoration:none">Télécharger · Download</a></div><script>document.getElementById("appAndroid").hidden=!/Android/.test(navigator.userAgent)</script>
   <h2 class="titreG" data-i="guides"></h2><div id="cartes"></div>
  </div>
 </section>
@@ -250,7 +251,7 @@ main>section{animation:apparait .45s ease-out}@keyframes apparait{from{opacity:0
  <details class="bloc" id="telBloc"><summary data-i="telTitre"></summary><p data-i="telTxt"></p><ol><li data-i="tel1"></li><li><span data-i="tel2"></span><br><code id="adresse" dir="ltr"></code></li><li data-i="tel3"></li></ol><p id="telLocal" data-i="telLocal"></p></details>
 <h2 class="titreG" id="titreCompte" data-i="gCompte" hidden></h2><div class="bloc" id="blocCompte" hidden><div class="reg"><span><span data-i="connecte"></span><small id="monEmail" dir="ltr"></small></span><button class="lien" id="deconnecter" data-i="deconnecter"></button></div>
  <details><summary data-i="supprimer"></summary><p data-i="supprimerTxt"></p><form id="supprimerForm"><input type="password" id="sMdp" data-ip="mdp" autocomplete="current-password" required><button class="plein danger" data-i="supprimerOk"></button></form><p id="sErreur" class="erreur" role="alert"></p></details></div>
-<p style="text-align:center;margin:2rem 0"><a href="confidentialite.html" style="color:inherit">Confidentialité · Privacy</a></p>
+<p style="text-align:center;margin:2rem 0"><a href="telecharger.html" style="color:inherit">Application Android</a> · <a href="confidentialite.html" style="color:inherit">Confidentialité · Privacy</a></p>
 </section>
 </main>
 <div id="lecteur" hidden><span id="titreLecteur"></span><button id="pause"></button><button id="arret" data-i="arreter"></button></div>

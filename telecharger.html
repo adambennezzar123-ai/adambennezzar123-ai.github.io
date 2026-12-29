@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gardech : application Android</title><meta name="theme-color" content="#0b1640"><link rel="icon" href="icon.svg">
+<style>
+body{margin:0;background:#0b1640;color:#fff;font:17px/1.55 system-ui,sans-serif}main{max-width:34rem;margin:auto;padding:2rem 1.2rem 3rem}
+img{width:88px;height:88px;border-radius:22px;display:block}h1{font-size:1.7rem;line-height:1.2;margin:1rem 0 .5rem}h2{font-size:1.15rem;margin:2rem 0 .4rem}
+a{color:#7fdfe6}button,.b{display:block;box-sizing:border-box;width:100%;min-height:56px;border:0;border-radius:14px;background:#2b63e0;color:#fff;font:600 1.05rem system-ui,sans-serif;padding:.9rem 1rem;text-align:center;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.6}progress{width:100%;height:10px;margin-top:1rem}.note{background:#16245c;border-radius:14px;padding:.9rem 1rem}li{margin:.35rem 0}small{color:#b9c6ee}[hidden]{display:none!important}
+</style></head><body><main>
+<img src="icone-192.png" alt=""><h1>Gardech pour Android</h1>
+<p>Gratuit, sans pub et sans compte. L'adhan sonne même quand l'application est fermée.</p>
+<p class="note" id="autre" hidden></p>
+<button id="go">Télécharger l'application (23 Mo)<br><small style="color:#dfe8ff">Download the app</small></button>
+<progress id="barre" max="1" value="0" hidden></progress><p id="etat" role="status"></p><a class="b" id="garder" hidden>Enregistrer le fichier · Save the file</a>
+<h2>Comment l'installer</h2>
+<ol><li>Télécharge le fichier, puis ouvre <strong>Gardech.apk</strong>.</li><li>Android peut demander d'autoriser ton navigateur à installer des applications. Accepte, puis reviens en arrière.</li><li>Touche « Installer ».</li><li>Une fois Gardech installé, tu peux retirer cette autorisation dans les réglages.</li></ol>
+<p>Android affiche un avertissement, car l'application ne vient pas du Play Store. Installe-la seulement si tu l'as téléchargée sur cette page. Il faut Android 8 ou plus récent.</p>
+<p>Les mises à jour ne sont pas automatiques : reviens ici pour prendre la nouvelle version.</p>
+<h2>How to install</h2>
+<p>Download the file, open <strong>Gardech.apk</strong>, allow your browser to install apps if asked, then tap Install. Android shows a warning because the app does not come from the Play Store. Free, no ads, Android 8 or later. Updates are not automatic.</p>
+<p><a href="./">Ouvrir le site Gardech</a> · <a href="confidentialite.html">Confidentialité · Privacy</a></p>
+</main><script>
+const APP={"n": 3, "taille": 23463921, "sha": "573b4acfc4bd3210b41650d7166f633c850f1692fa408cbde998ea143deab4b7"}, $=i=>document.getElementById(i), ua=navigator.userAgent;
+const dire=t=>$('etat').textContent=t;
+if(/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){$('autre').hidden=false;$('autre').textContent="Cette application marche seulement sur Android. Sur iPhone, ouvre le site dans Safari, touche Partager, puis « Sur l'écran d'accueil ». · Android only. On iPhone, open the site in Safari, tap Share, then Add to Home Screen.";$('go').hidden=true}
+else if(/; wv\)|FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly/.test(ua)){$('autre').hidden=false;$('autre').textContent="Si le téléchargement ne démarre pas, ouvre cette page dans Chrome (menu ⋮). · If the download does not start, open this page in Chrome."}
+$('go').onclick=async()=>{
+  $('go').disabled=true;$('barre').hidden=false;$('garder').hidden=true;dire('Téléchargement en cours…');
+  try{
+    let recu=0;const l=[];
+    for(let n=1;n<=APP.n;n++){
+      const r=await fetch(`app-${n}.bin?v=${APP.sha.slice(0,12)}`);if(!r.ok)throw 0;
+      const f=r.body.getReader();for(;;){const {done,value}=await f.read();if(done)break;l.push(value);recu+=value.length;$('barre').value=recu/APP.taille}
+    }
+    const b=new Blob(l,{type:'application/vnd.android.package-archive'});
+    const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    if(b.size!==APP.taille||h!==APP.sha)throw 1;   // fichier abîmé : on ne le donne pas
+    const a=$('garder');a.href=URL.createObjectURL(b);a.download='Gardech.apk';a.hidden=false;a.click();
+    dire("C'est prêt. Ouvre Gardech.apk dans tes téléchargements. Si rien ne se passe, touche le bouton ci-dessous.");
+  }catch(e){dire(e===1?'Le fichier reçu est abîmé. Réessaie.':'Le téléchargement a échoué. Vérifie ta connexion, puis réessaie.')}
+  $('go').disabled=false;
+};
+</script></body></html>
